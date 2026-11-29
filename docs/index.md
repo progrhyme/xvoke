@@ -59,4 +59,5 @@ xvoke validate xvokedir/myapp/project.yaml
 - [spec/](spec/): Specifications
 - [adr/](adr/): Architecture Decision Records
 - [develop/convention.md](develop/convention.md): Development conventions
+- [develop/release.md](develop/release.md): Release procedure
 - [maint/documents.md](maint/documents.md): Documentation conventions
