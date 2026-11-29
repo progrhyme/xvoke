@@ -19,6 +19,8 @@ In the steps below, `X.Y.Z` is the version to release, and `PREV` is the previou
    - `What`: the changes of the release commit.
    - `Pull requests in this release`: the pull requests merged since `PREV`, one line each, with the number and the title. Find them with `git log PREV..main --merges` and `gh pr list --state merged`.
    - `Next`: after the merge, tag the merge commit as `vX.Y.Z`. The release workflow builds the binaries, and creates the GitHub Release.
+
+   `scripts/release-pr-body.sh X.Y.Z` prints this description. You can also write the description by hand.
 7. **Merge.** A maintainer merges the pull request. Confirm that its state is `MERGED`, for example with `gh pr view --json state`.
 8. **Tag.** Create the annotated tag `vX.Y.Z`, with the message `vX.Y.Z`, on the merge commit, and push the tag. Publishing is hard to undo, so a maintainer confirms before this step.
 9. **Verify.**
