@@ -4,7 +4,7 @@ Rules for AI agents that edit files, commit, or open pull requests in this repos
 
 ## Overview
 
-xvoke is a Claude Code plugin that standardizes cross-project work. It ships a command-line tool, also named `xvoke`, written in Go. See [README.md](README.md).
+xvoke is a Claude Code plugin that standardizes cross-project work. It ships a command-line tool, also named `xvoke`, written in Go. See `README.md`.
 
 ## Language
 
@@ -34,6 +34,7 @@ xvoke is a Claude Code plugin that standardizes cross-project work. It ships a c
 - Do not push to `main` directly. Work on a branch and merge it through a pull request.
 - Write the PR title in the same format as a commit subject.
 - Describe what changed and why in the PR description.
+- When you are asked to release a version, follow `docs/develop/release.md`.
 
 ## Layout
 
