@@ -118,14 +118,14 @@ xvoke version
 
 ```json
 {
-  "version": "0.0.3"
+  "version": "0.0.4"
 }
 ```
 
 The command takes no argument. The version is the module version that Go records when the command is built.
 
 - A binary built from a tagged commit has the version of the tag, without the leading `v`.
-- A build from another commit records a pseudo-version, such as `0.0.3-0.20261128042310-6e8106f3ae53`.
+- A build from another commit records a pseudo-version, such as `0.0.4-0.20261128042310-6e8106f3ae53`.
 - `+dirty` is added to the version when the working tree has changes.
 - The version is `dev` when the build records no module version, as with `go run` and `go test`.
 
