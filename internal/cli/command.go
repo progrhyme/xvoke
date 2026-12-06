@@ -22,7 +22,7 @@ var helpFlag = flagSpec{Names: []string{"-h", "--help"}, Description: "Show the 
 // commands returns the commands, in the order that the help lists them.
 // Adding a command here is enough: the help is built from this list.
 func commands() []command {
-	return []command{validateCommand(), schemaCommand(), versionCommand(), helpCommand()}
+	return []command{validateCommand(), indexCommand(), schemaCommand(), versionCommand(), helpCommand()}
 }
 
 // lookup returns the command named name, and whether it exists.
