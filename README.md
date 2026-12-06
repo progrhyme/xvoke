@@ -25,13 +25,25 @@ The xvoke plugin is installed in a skills directory. At the start of each sessio
 
 3. Start a new session, or run `/reload-plugins` in a running session.
 
-The skill is invoked as `/xvoke:xv-run`. To stop loading the plugin, run `claude plugin disable xvoke@skills-dir` (`skills-dir` marks a plugin loaded from a skills directory).
+The skills are invoked as `/xvoke:xv-init` and `/xvoke:xv-run`. To stop loading the plugin, run `claude plugin disable xvoke@skills-dir` (`skills-dir` marks a plugin loaded from a skills directory).
+
+## Setting up
+
+The `xv-init` skill needs Bash. On Windows, use for example the Git Bash of [Git for Windows](https://git-scm.com/downloads/win).
+
+Run `/xvoke:xv-init` in your workspace. The skill installs the `xvoke` command of the same version as the plugin, and creates the `xvokedir/` directory.
+
+A new installation goes into `~/.local/bin`; add the directory to `PATH` if it is not on it. When an `xvoke` of another version is installed, the skill asks you before it replaces that file. For a symbolic link, the link is kept, and the file that it points to is replaced.
+
+Next, create `xvokedir/{project-name}/project.yaml` yourself, and run `/xvoke:xv-run {project-name} {instruction}`. See [docs/index.md](docs/index.md).
 
 ## The `xvoke` command
 
 `xvoke validate` checks a `project.yaml` before a run, and finds a misspelled key or a missing required key. The command is optional: the `xv-run` skill does not use it at present.
 
 ### Installing the command
+
+The `xv-init` skill installs the command (see [Setting up](#setting-up)). To install it by hand, follow the steps below.
 
 The archives of the command are attached to each [release](https://github.com/progrhyme/xvoke/releases), together with the checksums. In the names below, `{version}` is the version without the leading `v`.
 
@@ -95,6 +107,7 @@ docs/
 plugin/         # the Claude Code plugin
 ├── .claude-plugin/plugin.json
 └── skills/
+    ├── xv-init/
     └── xv-run/
 .github/        # CI and release workflows
 ```

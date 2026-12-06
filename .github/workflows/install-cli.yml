@@ -1,0 +1,32 @@
+name: Install script
+
+# Run install-cli.sh of the xv-init skill on every OS that it supports.
+on:
+  pull_request:
+    paths:
+      - ".gitattributes"
+      - ".github/scripts/test-install-cli.sh"
+      - ".github/workflows/install-cli.yml"
+      - "plugin/skills/xv-init/scripts/**"
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Test on ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      # The actions are pinned by the SHA of a commit. The comment is the tag of the commit.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: go.mod
+      # A released version. The version of the plugin has no release yet in a release pull request.
+      - name: Test the script
+        shell: bash
+        run: .github/scripts/test-install-cli.sh 0.0.3
