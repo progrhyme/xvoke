@@ -14,6 +14,8 @@ Each entry starts with a label that tells what it changes:
 
 ## [Unreleased]
 
+## [0.0.5] - 2026-12-07
+
 ### Added
 
 - (skill) The optional `tags` key of `project.yaml`, which lists the labels that classify the project.
@@ -56,7 +58,8 @@ Each entry starts with a label that tells what it changes:
 - (doc) The overview, the usage, and the installation guide.
 - (repo) The MIT license.
 
-[Unreleased]: https://github.com/progrhyme/xvoke/compare/v0.0.4...HEAD
+[Unreleased]: https://github.com/progrhyme/xvoke/compare/v0.0.5...HEAD
+[0.0.5]: https://github.com/progrhyme/xvoke/compare/v0.0.4...v0.0.5
 [0.0.4]: https://github.com/progrhyme/xvoke/compare/v0.0.3...v0.0.4
 [0.0.3]: https://github.com/progrhyme/xvoke/compare/v0.0.2...v0.0.3
 [0.0.2]: https://github.com/progrhyme/xvoke/compare/v0.0.1...v0.0.2
