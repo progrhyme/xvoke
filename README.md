@@ -56,12 +56,12 @@ The archives of the command are attached to each [release](https://github.com/pr
 
 An archive has a directory that holds the executable and `LICENSE`. The checksums of all archives of a release are in `xvoke_{version}_checksums.txt`.
 
-This example installs version 0.0.4 on macOS with Apple silicon. Change the variables for another version or platform.
+This example installs version 0.0.5 on macOS with Apple silicon. Change the variables for another version or platform.
 
 1. Download the archive and the checksums.
 
    ```bash
-   version=0.0.4 os=darwin arch=arm64
+   version=0.0.5 os=darwin arch=arm64
    base="https://github.com/progrhyme/xvoke/releases/download/v${version}"
    curl -fLO "${base}/xvoke_${version}_${os}_${arch}.tar.gz"
    curl -fLO "${base}/xvoke_${version}_checksums.txt"
