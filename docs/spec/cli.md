@@ -1,6 +1,6 @@
 # The xvoke command
 
-`xvoke` is a command-line tool that is mainly run by an AI agent. This document specifies its interface: the commands, the output, the exit status, and what `xvoke validate` checks.
+`xvoke` is a command-line tool that is mainly run by an AI agent. This document specifies its interface: the commands, the output, the exit status, what `xvoke validate` checks, and what `xvoke index generate` makes.
 
 ## Synopsis
 
@@ -11,6 +11,7 @@ xvoke <command> [flags]
 | Command | What it does |
 | :--- | :--- |
 | `validate <project.yaml>` | Validates a `project.yaml`. |
+| `index generate <xvokedir>` | Makes `index.yaml` and `index.md` in an `xvokedir/` directory. |
 | `schema` | Prints the latest JSON Schema of `project.yaml`. |
 | `version` | Prints the version of the command. |
 | `help [<command>]` | Prints the usage. |
@@ -19,6 +20,7 @@ xvoke <command> [flags]
 
 - The command writes one JSON document to the standard output.
 - The command writes nothing to the standard error output.
+- The files that `index generate` makes are not the output: the JSON document tells which files were made.
 - The document is written on one line, and ends with a newline.
 - A command that could not run writes an error document, if the output can be written (see [Errors](#errors)).
 - `schema` writes the schema itself, which is a JSON document.
@@ -27,8 +29,8 @@ xvoke <command> [flags]
 
 | Status | Meaning |
 | :--- | :--- |
-| 0 | The command succeeded. For `validate`, the file has no errors. Warnings do not affect the status. |
-| 1 | `validate` ran, and the file has errors. |
+| 0 | The command succeeded. For `validate`, the file has no errors. For `index generate`, the files are written. Warnings do not affect the status. |
+| 1 | `validate` ran, and the file has errors, or `index generate` ran, and a `project.yaml` has errors (it makes no file). |
 | 2 | The command could not run (see [Errors](#errors)). |
 
 When writing the output fails, the status is 2, and the output may be incomplete.
@@ -101,6 +103,62 @@ The command reads the YAML, selects the schema by `schema_version`, validates ag
   | `root` is an existing directory. `~`, or a path that starts with `~/`, is relative to the home directory. Another relative path is relative to the current directory of the command. | Warning | `/root` |
 
 In `errors`, the error of the schema version, or the diagnostics of the schema, come first. The diagnostics of the schema are sorted by `line`, then `pointer`, then `message`, and a diagnostic that has no line comes first. The errors of the checks of the code follow. `warnings` has only the warnings of the checks of the code.
+
+### index generate
+
+```
+xvoke index generate <xvokedir>
+```
+
+The argument is the path of an `xvokedir/` directory. The command reads the `project.yaml` of each project in it, and makes `index.yaml` and `index.md` in the directory. `index.yaml` is for programs, and `index.md` is for people. Both are made from the same entries.
+
+The projects are the directories in `<xvokedir>` that have a `project.yaml`, in the order of the names of the directories. A directory without a `project.yaml`, and a file, are skipped. Each `project.yaml` is checked as `validate` checks it. When any of them has errors, the command makes no file, so that the index never lacks a project. Warnings do not stop it. An existing `index.yaml` or `index.md` is replaced, and is never left half written. With no project, the index has an empty list.
+
+On success, the output is:
+
+```json
+{
+  "files": ["xvokedir/index.yaml", "xvokedir/index.md"],
+  "projects": ["myapp", "other"],
+  "invalid": []
+}
+```
+
+When a `project.yaml` has errors, the status is 1, and `files` and `projects` are empty. `invalid` lists each such file as `validate` reports it, without the key `valid`:
+
+```json
+{
+  "files": [],
+  "projects": [],
+  "invalid": [
+    {
+      "path": "xvokedir/other/project.yaml",
+      "errors": [{ "source": "schema", "pointer": "", "line": 1, "message": "missing properties 'root', 'default_branch'" }],
+      "warnings": []
+    }
+  ]
+}
+```
+
+| Key | Meaning |
+| :--- | :--- |
+| `files` | The paths of the files made: `<xvokedir>` joined with each file name. |
+| `projects` | The names of the projects in the index, in the order of the index. |
+| `invalid` | The `project.yaml` files that have errors. |
+
+`index.yaml` has the key `projects`, a list with an element for each project. An element always has the keys `name`, `description`, `root`, and `tags`. An omitted `description` is `""`, and omitted `tags` is `[]`. `root` is as written in the `project.yaml`: `~` is not expanded.
+
+```yaml
+projects:
+  - name: myapp
+    description: An example project
+    root: ~/repos/myapp
+    tags: [go, cli]
+```
+
+`index.md` has a table with the columns Name, Description, Root, and Tags. The name of a project links to `<name>/project.yaml`, which is relative to `index.md`. In a cell, a line break becomes a space, and a pipe is escaped.
+
+Both files begin with a comment that states that the command made them. The content depends on neither the time nor the machine, so the same `project.yaml` files give the same files.
 
 ### schema
 
@@ -198,5 +256,7 @@ A command that could not run writes an error document, and the status is 2.
 - No command is given.
 - The command is unknown, or a flag is given in place of the command, as in `xvoke --foo`.
 - The arguments do not fit the command: a flag that the command does not define, or a wrong number of arguments. `validate` takes one argument, `schema` and `version` take none, and `help` takes at most one.
-- The file cannot be read.
+- `index` gets no subcommand or an unknown one: its only subcommand is `generate`, which takes one argument.
+- The file of `validate`, or the directory or a `project.yaml` of `index generate`, cannot be read.
 - The validation cannot run, for example because the embedded schema cannot be compiled.
+- An output file of `index generate` cannot be written.

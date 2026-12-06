@@ -18,6 +18,8 @@ Each entry starts with a label that tells what it changes:
 
 - (skill) The optional `tags` key of `project.yaml`, which lists the labels that classify the project.
 - (go) The JSON Schema of `project.yaml` accepts `tags`.
+- (go) The `xvoke index generate` command, which makes `index.yaml` and `index.md` in `xvokedir/` from the `project.yaml` of each project.
+- (doc) The specification of `xvoke index generate`.
 
 ## [0.0.4] - 2026-12-06
 
