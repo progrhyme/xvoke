@@ -1,0 +1,2 @@
+# Keep the scripts runnable by bash when Git for Windows converts line endings.
+*.sh text eol=lf
