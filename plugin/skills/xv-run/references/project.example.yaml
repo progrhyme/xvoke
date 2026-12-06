@@ -17,6 +17,9 @@ name: example
 # optional. What the project is.
 description: An example project
 
+# optional. Labels that classify the project. Default: no labels.
+tags: [go, cli]
+
 # required. Path of the local working copy.
 root: ~/repos/example
 

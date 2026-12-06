@@ -14,6 +14,11 @@ Each entry starts with a label that tells what it changes:
 
 ## [Unreleased]
 
+### Added
+
+- (skill) The optional `tags` key of `project.yaml`, which lists the labels that classify the project.
+- (go) The JSON Schema of `project.yaml` accepts `tags`.
+
 ## [0.0.4] - 2026-12-06
 
 ### Added
