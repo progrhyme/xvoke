@@ -5,6 +5,7 @@
 xvoke standardizes cross-project work done by AI agents, and enforces quality gates on each change, so that the work is efficient and its quality is assured.
 It is provided as a Claude Code plugin, and as a command-line tool, `xvoke`.
 
+- **Skill `xv-init`** (invoked as `/xvoke:xv-init`): installs the `xvoke` command of the plugin's version, and creates `xvokedir/` in the workspace. It needs Bash.
 - **Project configuration**: each target project is described by a `project.yaml` file, which defines the working copy, the default branch, and the quality gates a change must pass.
 - **Skill `xv-run`** (invoked as `/xvoke:xv-run`): carries out an instruction on a project, through the quality gates.
   By default, the skill works on a branch and takes the change to a merged pull request. A project can change this behavior in `project.yaml`.
@@ -13,6 +14,7 @@ It is provided as a Claude Code plugin, and as a command-line tool, `xvoke`.
 
 The details are defined in the following files, which are the source of truth:
 
+- [SKILL.md](../plugin/skills/xv-init/SKILL.md): the behavior of `xv-init`
 - [SKILL.md](../plugin/skills/xv-run/SKILL.md): the behavior of `xv-run`
 - [project.example.yaml](../plugin/skills/xv-run/references/project.example.yaml): the format of `project.yaml`, with every field and gate kind
 - [spec/cli.md](spec/cli.md): the interface of the `xvoke` command, and what `xvoke validate` checks
@@ -48,7 +50,7 @@ quality_gates:
 /xvoke:xv-run myapp Add a --verbose option to the CLI
 ```
 
-After you install the command (see [Installing the command](../README.md#installing-the-command)), you can check a `project.yaml` before a run:
+After you install the command, with `/xvoke:xv-init` (see [Setting up](../README.md#setting-up)) or [by hand](../README.md#installing-the-command), you can check a `project.yaml` before a run:
 
 ```bash
 xvoke validate xvokedir/myapp/project.yaml

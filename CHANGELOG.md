@@ -14,6 +14,12 @@ Each entry starts with a label that tells what it changes:
 
 ## [Unreleased]
 
+### Added
+
+- (skill) The `xv-init` skill, which installs the `xvoke` command of the plugin's version and creates `xvokedir/`.
+- (repo) The workflow that tests the installation script on Linux, macOS, and Windows.
+- (doc) The setup with `xv-init`.
+
 ## [0.0.3] - 2026-11-28
 
 ### Added
