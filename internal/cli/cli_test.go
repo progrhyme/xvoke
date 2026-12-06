@@ -86,6 +86,8 @@ func TestHelp(t *testing.T) {
 		{name: "<command> -h", args: []string{"schema", "-h"}, command: "schema"},
 		{name: "-help, which the flag package takes as help", args: []string{"validate", "-help"}, command: "validate"},
 		{name: "help help", args: []string{"help", "help"}, command: "help"},
+		{name: "help index", args: []string{"help", "index"}, command: "index"},
+		{name: "index generate --help", args: []string{"index", "generate", "--help"}, command: "index"},
 		{name: "-h after other arguments", args: []string{"validate", "project.yaml", "-h"}, command: "validate"},
 	}
 	for _, tt := range tests {
@@ -124,7 +126,7 @@ func TestHelpListsEveryCommand(t *testing.T) {
 		name, _ := fields["name"].(string)
 		names = append(names, name)
 	}
-	for _, want := range []string{"validate", "schema", "version", "help"} {
+	for _, want := range []string{"validate", "index", "schema", "version", "help"} {
 		if !slices.Contains(names, want) {
 			t.Errorf("the index help does not list %q: %v", want, names)
 		}

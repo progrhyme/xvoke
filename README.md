@@ -1,7 +1,7 @@
 # xvoke
 
 xvoke standardizes cross-project work done by AI agents, and enforces quality gates on each change, so that the work is efficient and its quality is assured.
-It is provided as a Claude Code plugin, and as a command-line tool, `xvoke`, which validates a `project.yaml`.
+It is provided as a Claude Code plugin, and as a command-line tool, `xvoke`, which validates a `project.yaml` and makes the index of the projects.
 
 Each target project is described by a `project.yaml` file at `xvokedir/{project-name}/project.yaml` in the workspace. The workspace is the directory where you run Claude Code, and it holds `xvokedir/` with one subdirectory per target project.
 The `xv-run` skill reads `project.yaml` and carries out your instruction on the project through the quality gates. By default, the skill works on a branch and takes the change to a merged pull request; a project can opt out with `workflow_style.prefer_pull_request: false` in `project.yaml`.
@@ -39,7 +39,7 @@ Next, create `xvokedir/{project-name}/project.yaml` yourself, and run `/xvoke:xv
 
 ## The `xvoke` command
 
-`xvoke validate` checks a `project.yaml` before a run, and finds a misspelled key or a missing required key. The command is optional: the `xv-run` skill does not use it at present.
+`xvoke validate` checks a `project.yaml` before a run, and finds a misspelled key or a missing required key. `xvoke index generate` makes the index of the projects in `xvokedir/`. The `xvoke` command is optional: the `xv-run` skill does not use it at present.
 
 ### Installing the command
 
@@ -83,11 +83,12 @@ On Windows, extract the `.zip`, and put `xvoke.exe` from the extracted directory
 | Command | What it does |
 | :--- | :--- |
 | `xvoke validate <project.yaml>` | Validates a `project.yaml`. |
+| `xvoke index generate <xvokedir>` | Makes `index.yaml` and `index.md`, the list of the projects, in `xvokedir/`. |
 | `xvoke schema` | Writes the latest JSON Schema of `project.yaml`. |
 | `xvoke version` | Writes the version. |
 | `xvoke help [<command>]` | Writes the usage. |
 
-Every command writes one JSON document. The specification, including the output and the exit status, is in [docs/spec/cli.md](docs/spec/cli.md).
+Every command writes one JSON document to the standard output. The specification, including the output and the exit status, is in [docs/spec/cli.md](docs/spec/cli.md).
 
 ## Repository layout
 
