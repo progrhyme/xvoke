@@ -14,6 +14,8 @@ Each entry starts with a label that tells what it changes:
 
 ## [Unreleased]
 
+## [0.0.4] - 2026-12-06
+
 ### Added
 
 - (skill) The `xv-init` skill, which installs the `xvoke` command of the plugin's version and creates `xvokedir/`.
@@ -47,7 +49,8 @@ Each entry starts with a label that tells what it changes:
 - (doc) The overview, the usage, and the installation guide.
 - (repo) The MIT license.
 
-[Unreleased]: https://github.com/progrhyme/xvoke/compare/v0.0.3...HEAD
+[Unreleased]: https://github.com/progrhyme/xvoke/compare/v0.0.4...HEAD
+[0.0.4]: https://github.com/progrhyme/xvoke/compare/v0.0.3...v0.0.4
 [0.0.3]: https://github.com/progrhyme/xvoke/compare/v0.0.2...v0.0.3
 [0.0.2]: https://github.com/progrhyme/xvoke/compare/v0.0.1...v0.0.2
 [0.0.1]: https://github.com/progrhyme/xvoke/releases/tag/v0.0.1
